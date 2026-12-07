@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>yash bakers@.com – Homemade Bakery Marketplace & Marketing Hub</title>
+  <style>
+    :root {
+      --primary: #b45309;
+      --primary-dark: #78350f;
+      --secondary: #d97706;
+      --cream: #fffbeb;
+      --bg: #fdf8f3;
+      --card: #ffffff;
+      --text: #292524;
+      --muted: #78716c;
+      --border: #e7e5e4;
+      --success: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    
+    /* Header */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.35rem; color: var(--primary-dark); }
+    .brand span { background: var(--primary); color: white; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.85rem; }
+    nav { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    nav button {
+      background: transparent;
+      border: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    nav button.active, nav button:hover { background: var(--cream); color: var(--primary); }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #78350f 0%, #b45309 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 14px;
+      margin-bottom: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .hero h1 { font-size: 1.65rem; margin-bottom: 0.3rem; }
+    .hero p { color: #fef3c7; font-size: 0.95rem; }
+
+    /* Layout */
+    .container { max-width: 1120px; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .tab-content { display: none; animation: fadeIn 0.25s ease; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 6px rgba(120, 53, 15, 0.04);
+    }
+    h2 { font-size: 1.35rem; margin-bottom: 0.35rem; color: var(--primary-dark); }
+    h3 { font-size: 1.08rem; margin-bottom: 0.65rem; color: var(--text); }
+    p.subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.25rem; }
+
+    /* Forms */
+    .form-group { margin-bottom: 0.95rem; }
+    label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 0.3rem; color: #44403c; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid #fde68a; border-color: var(--primary); }
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.94rem;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+
+    /* Baker Cards & Badges */
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #fef3c7;
+      color: var(--primary-dark);
+    }
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      margin: 0.4rem 0;
+    }
+    .ai-box {
+      background: #fffbeb;
+      border-left: 4px solid var(--primary);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 0.85rem;
+    }
+    .stat-card { text-align: center; padding: 1.2rem; }
+    .stat-num { font-size: 1.9rem; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 0.7rem; border-bottom: 1px solid var(--border); }
+    th { background: #fef3c7; font-weight: 700; color: var(--primary-dark); }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary-dark);
+      color: white;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      display: none;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+      z-index: 200;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">🍰 yash bakers@.com <span>Homemade Hub</span></div>
+  <nav>
+    <button class="active" onclick="switchTab('bakers', this)">1. Bakers & Locations</button>
+    <button onclick="switchTab('studio', this)">2. AI Marketing Studio</button>
+    <button onclick="switchTab('orders', this)">3. Order Cakes & Bakes</button>
+    <button onclick="switchTab('analytics', this)">4. Analytics & Reviews</button>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <div>
+      <h1>Welcome to yash bakers@.com</h1>
+      <p>Discover verified home bakers near your location, generate AI bakery promos, and order fresh homemade treats.</p>
+    </div>
+    <div>
+      <button class="btn" style="background:#fff; color:#78350f;" onclick="document.getElementById('registerModal').scrollIntoView({behavior:'smooth'})">+ Join as a Home Baker</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: HOME BAKERS DIRECTORY & PROFILE REGISTRATION -->
+  <section id="bakers" class="tab-content active">
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div class="grid-2" style="align-items:end;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>📍 Filter Home Bakers by Neighborhood / City</label>
+          <select id="locationFilter" onchange="renderBakers()">
+            <option value="ALL">All Locations</option>
+            <option value="Indiranagar, Bengaluru">Indiranagar, Bengaluru</option>
+            <option value="Koramangala, Bengaluru">Koramangala, Bengaluru</option>
+            <option value="Jayanagar, Bengaluru">Jayanagar, Bengaluru</option>
+            <option value="Whitefield, Bengaluru">Whitefield, Bengaluru</option>
+          </select>
+        </div>
+        <div>
+          <p style="font-size:0.88rem; color:var(--muted);">Showing verified home kitchens with live delivery & pickup zones.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" id="bakerDirectoryGrid" style="margin-bottom:2rem;"></div>
+
+    <div class="card" id="registerModal">
+      <h2>Register Your Home Bakery Profile</h2>
+      <p class="subtitle">Any home baker can create a profile with their exact kitchen location, specialty bakes, and delivery radius.</p>
+      <form onsubmit="addBakerProfile(event)" class="grid-2">
+        <div>
+          <div class="form-group">
+            <label>Home Bakery Name</label>
+            <input type="text" id="bakerName" placeholder="e.g., Yash's Velvet Oven" required />
+          </div>
+          <div class="form-group">
+            <label>Specialty Category</label>
+            <select id="bakerSpecialty">
+              <option value="Custom Birthday & Theme Cakes">Custom Birthday & Theme Cakes</option>
+              <option value="Eggless Brownies & Cupcakes">Eggless Brownies & Cupcakes</option>
+              <option value="Sourdough & Artisan Breads">Sourdough & Artisan Breads</option>
+              <option value="Healthy Millet & Sugar-Free Bakes">Healthy Millet & Sugar-Free Bakes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Kitchen Location (Area & City)</label>
+            <input type="text" id="bakerLocation" placeholder="e.g., Indiranagar, Bengaluru" required />
+          </div>
+        </div>
+        <div>
+          <div class="form-group">
+            <label>Signature Bake & Price</label>
+            <input type="text" id="bakerSignature" placeholder="e.g., Belgian Chocolate Truffle Cake (₹650)" required />
+          </div>
+          <div class="form-group">
+            <label>Delivery / Pickup Details & Landmark</label>
+            <input type="text" id="bakerLandmark" placeholder="e.g., Near 100 Feet Rd • Free delivery within 4 km" required />
+          </div>
+          <div class="form-group">
+            <label>Target Customer Group</label>
+            <input type="text" id="bakerAudience" placeholder="e.g., Birthday families & office parties" required />
+          </div>
+          <button type="submit" class="btn">Publish Home Baker Profile</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- TAB 2: AI MARKETING STUDIO FOR BAKERS -->
+  <section id="studio" class="tab-content">
+    <h2>AI Bakery Marketing & Suggestion Engine</h2>
+    <p class="subtitle">Select any registered home baker profile on yash bakers@.com to generate local captions, customer targets, and discount offers.</p>
+    
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div class="grid-2" style="align-items:end;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Select Home Baker Profile</label>
+          <select id="aiBakerSelect"></select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Marketing Occasion</label>
+          <select id="campaignOccasion">
+            <option value="Weekend Cake Pre-Orders">Weekend Cake Pre-Orders</option>
+            <option value="Birthday & Anniversary Special">Birthday & Anniversary Special</option>
+            <option value="Festive Gift Hampers">Festive Gift Hampers</option>
+            <option value="Fresh Evening Batch Alert">Fresh Evening Batch Alert</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:1rem;">
+        <button class="btn" onclick="generateBakeryAI()">✨ Generate Local Bakery Marketing Plan</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>📱 Hyper-Local Instagram & WhatsApp Captions</h3>
+        <div class="ai-box" id="outCaptions">Choose a baker above and click Generate to create location-tagged captions.</div>
+      </div>
+      <div class="card">
+        <h3>🎯 Local Customer Segments</h3>
+        <div class="ai-box" id="outSegments">AI customer groups around your kitchen location will appear here.</div>
+      </div>
+      <div class="card">
+        <h3>🏷️ Smart Bakery Offers & Discounts</h3>
+        <div class="ai-box" id="outOffers">Recommended bundle and pre-order promo codes.</div>
+      </div>
+      <div class="card">
+        <h3>📅 Weekly Baking & Promo Schedule</h3>
+        <div class="ai-box" id="outCampaign">Day-by-day pre-order promotion plan.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CUSTOMER ORDERING & SUGGESTIONS -->
+  <section id="orders" class="tab-content">
+    <h2>Order Fresh Homemade Bakes</h2>
+    <p class="subtitle">Customers can select a local home baker, place a custom order, and leave flavor suggestions.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Place an Order on yash bakers@.com</h3>
+        <form onsubmit="submitBakeOrder(event)">
+          <div class="form-group">
+            <label>Choose Home Baker & Location</label>
+            <select id="orderBakerSelect" onchange="syncOrderItem()"></select>
+          </div>
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="custName" placeholder="e.g., Priya Menon" required />
+          </div>
+          <div class="form-group">
+            <label>Delivery Address / Location</label>
+            <input type="text" id="custAddress" placeholder="e.g., Flat 402, Palm Grove, Indiranagar" required />
+          </div>
+          <div class="form-group">
+            <label>Bake Item & Custom Message on Cake</label>
+            <input type="text" id="orderItem" required />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Quantity (Boxes / Kg)</label>
+              <input type="number" id="orderQty" value="1" min="1" max="20" required />
+            </div>
+            <div class="form-group">
+              <label>Promo Code</label>
+              <select id="orderPromo">
+                <option value="YASH15">YASH15 (15% First Order)</option>
+                <option value="SWEET20">SWEET20 (20% Weekend Box)</option>
+                <option value="NONE">No Code</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Flavor Suggestion / Feedback for Baker (Optional)</label>
+            <input type="text" id="custSuggestion" placeholder="e.g., Less sugar, extra dark chocolate ganache" />
+          </div>
+          <button type="submit" class="btn btn-success">Confirm Homemade Order</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Live Orders & Customer Suggestions</h3>
+        <p class="subtitle">Real-time orders routed to each home baker's kitchen.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Customer & Location</th>
+              <th>Baker & Item</th>
+              <th>Suggestion</th>
+              <th>Code</th>
+            </tr>
+          </thead>
+          <tbody id="orderTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ANALYTICS & AI GROWTH TIPS -->
+  <section id="analytics" class="tab-content">
+    <h2>yash bakers@.com Performance & AI Growth Tips</h2>
+    <p class="subtitle">Track orders across neighborhoods and get AI recommendations to grow repeat customers.</p>
+    
+    <div class="grid-3" style="margin-bottom:1.5rem;">
+      <div class="card stat-card">
+        <div class="stat-num" id="statBakers">3</div>
+        <div class="stat-label">Active Home Bakers</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-num" id="statOrders">3</div>
+        <div class="stat-label">Total Homemade Orders</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-num" id="statPromoRate">100%</div>
+        <div class="stat-label">Promo & Suggestion Engagement</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🤖 AI Advisor Insights for yash bakers@.com</h3>
+      <div class="ai-box">
+        <p><strong>Location Hotspot Insight:</strong> Most orders are clustering around <strong>Indiranagar & Koramangala</strong> between Friday evening and Sunday afternoon.</p>
+        <p style="margin-top:0.6rem;"><strong>Customer Suggestion Trend:</strong> Buyers frequently request <em>eggless</em> and <em>low-sugar</em> customizations. Highlighting "100% Eggless & Custom Sweetness" in your profile bio can increase conversion by ~30%.</p>
+        <p style="margin-top:0.6rem;"><strong>Next Action:</strong> Send a Thursday evening WhatsApp reminder with code <strong>SWEET20</strong> so customers pre-order weekend celebration cakes 48 hours in advance.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast">Saved!</div>
+
+<script>
+  let appState = JSON.parse(localStorage.getItem('yash_bakers_state')) || {
+    bakers: [
+      {
+        id: 1,
+        name: "Yash's Artisan Oven",
+        specialty: "Custom Birthday & Theme Cakes",
+        location: "Indiranagar, Bengaluru",
+        landmark: "Near 100 Feet Rd • Free delivery within 4 km",
+        signature: "Belgian Chocolate Truffle Cake (₹650)",
+        audience: "Birthday families & office celebrations"
+      },
+      {
+        id: 2,
+        name: "Crumb & Cocoa Home Kitchen",
+        specialty: "Eggless Brownies & Cupcakes",
+        location: "Koramangala, Bengaluru",
+        landmark: "4th Block, Near Sony Signal • Pickup & Dunzo/Porter",
+        signature: "Fudgy Walnut Brownie Box of 6 (₹420)",
+        audience: "College students & weekend dessert lovers"
+      },
+      {
+        id: 3,
+        name: "Wholesome Hearth Bakes",
+        specialty: "Healthy Millet & Sugar-Free Bakes",
+        location: "Jayanagar, Bengaluru",
+        landmark: "3rd Block • Morning fresh batch at 10 AM",
+        signature: "Ragi Dark Choco Chip Cookies (₹280)",
+        audience: "Health-conscious parents & tea-time buyers"
+      }
+    ],
+    orders: [
+      { customer: "Ananya R.", address: "Indiranagar 2nd Stage", baker: "Yash's Artisan Oven", item: "Belgian Chocolate Truffle Cake (₹650) x1", suggestion: "Write Happy Birthday Aarav", promo: "YASH15" },
+      { customer: "Siddharth K.", address: "Koramangala 5th Block", baker: "Crumb & Cocoa Home Kitchen", item: "Fudgy Walnut Brownie Box of 6 (₹420) x2", suggestion: "Warm slightly before packing", promo: "SWEET20" }
+    ]
+  };
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 2600);
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    renderAll();
+  }
+
+  function addBakerProfile(e) {
+    e.preventDefault();
+    const loc = document.getElementById('bakerLocation').value.trim();
+    const newBaker = {
+      id: Date.now(),
+      name: document.getElementById('bakerName').value.trim(),
+      specialty: document.getElementById('bakerSpecialty').value,
+      location: loc,
+      landmark: document.getElementById('bakerLandmark').value.trim(),
+      signature: document.getElementById('bakerSignature').value.trim(),
+      audience: document.getElementById('bakerAudience').value.trim()
+    };
+    appState.bakers.unshift(newBaker);
+    
+    // Add location to filter dropdown if new
+    const filter = document.getElementById('locationFilter');
+    if (![...filter.options].some(opt => opt.value === loc)) {
+      const opt = document.createElement('option');
+      opt.value = loc;
+      opt.textContent = loc;
+      filter.appendChild(opt);
+    }
+
+    localStorage.setItem('yash_bakers_state', JSON.stringify(appState));
+    e.target.reset();
+    renderAll();
+    showToast('New Home Baker Profile Published!');
+  }
+
+  function renderBakers() {
+    const filterVal = document.getElementById('locationFilter').value;
+    const grid = document.getElementById('bakerDirectoryGrid');
+    const filtered = filterVal === 'ALL'
+      ? appState.bakers
+      : appState.bakers.filter(b => b.location.toLowerCase().includes(filterVal.toLowerCase()));
+
+    grid.innerHTML = filtered.map(b => `
+      <div class="card">
+        <span class="badge">${b.specialty}</span>
+        <h3 style="margin-top:0.6rem;">${b.name}</h3>
+        <div class="location-pill">📍 ${b.location}</div>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.5rem;">${b.landmark}</p>
+        <p style="font-size:0.92rem;"><strong>Signature:</strong> ${b.signature}</p>
+        <p style="font-size:0.86rem; color:var(--muted); margin-top:0.3rem;"><strong>Best for:</strong> ${b.audience}</p>
+        <div style="margin-top:1rem; display:flex; gap:0.5rem;">
+          <button class="btn" style="padding:0.45rem 0.85rem; font-size:0.85rem;" onclick="quickOrder(${b.id})">Order Now</button>
+          <button class="btn btn-outline" style="padding:0.45rem 0.85rem; font-size:0.85rem;" onclick="quickAI(${b.id})">AI Promo</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function quickOrder(bakerId) {
+    const navBtns = document.querySelectorAll('nav button');
+    switchTab('orders', navBtns[2]);
+    document.getElementById('orderBakerSelect').value = bakerId;
+    syncOrderItem();
+  }
+
+  function quickAI(bakerId) {
+    const navBtns = document.querySelectorAll('nav button');
+    switchTab('studio', navBtns[1]);
+    document.getElementById('aiBakerSelect').value = bakerId;
+    generateBakeryAI();
+  }
+
+  function generateBakeryAI() {
+    const bakerId = parseInt(document.getElementById('aiBakerSelect').value, 10);
+    const b = appState.bakers.find(item => item.id === bakerId) || appState.bakers[0];
+    const occasion = document.getElementById('campaignOccasion').value;
+    const areaTag = b.location.split(',')[0].replace(/\s+/g, '');
+
+    document.getElementById('outCaptions').innerHTML = `
+      <p><strong>Instagram Caption:</strong> "Fresh out of our home oven in <strong>${b.location}</strong>! 🎂✨ Craving <em>${b.signature}</em>? Order direct on <strong>yash bakers@.com</strong> with code <strong>YASH15</strong> for 15% off your first homemade treat! #YashBakers #${areaTag}Foodies #HomeBaker"</p>
+      <p style="margin-top:0.6rem;"><strong>WhatsApp Neighborhood Group Msg:</strong> "Hi neighbors in ${b.location}! 👋 ${b.name} is baking a fresh batch of ${b.signature} for ${occasion}. Reply to book yours before slots fill up!"</p>
+    `;
+
+    document.getElementById('outSegments').innerHTML = `
+      <ul style="padding-left:1.2rem;">
+        <li><strong>Hyper-Local Neighbors:</strong> Residents & apartments within 4 km of ${b.location}.</li>
+        <li><strong>Core Niche:</strong> ${b.audience} looking for preservative-free homemade quality.</li>
+        <li><strong>Last-Minute Gifters:</strong> Local buyers searching for same-day custom cakes.</li>
+      </ul>
+    `;
+
+    document.getElementById('outOffers').innerHTML = `
+      <p><strong>1. Neighborhood Welcome (Code: YASH15):</strong> 15% off first order from ${b.name}.</p>
+      <p style="margin-top:0.5rem;"><strong>2. Weekend Pre-Order Saver (Code: SWEET20):</strong> 20% off when ordering 24 hours ahead for ${occasion}.</p>
+    `;
+
+    document.getElementById('outCampaign').innerHTML = `
+      <p><strong>Wednesday:</strong> Post oven-fresh reel & open ${occasion} pre-orders on yash bakers@.com.</p>
+      <p style="margin-top:0.4rem;"><strong>Friday 5 PM:</strong> Share limited-slot alert in ${b.location} community groups.</p>
+      <p style="margin-top:0.4rem;"><strong>Sunday:</strong> Collect customer flavor reviews to boost next week's trust score.</p>
+    `;
+    showToast(`AI Plan Generated for ${b.name}!`);
+  }
+
+  function syncOrderItem() {
+    const bakerId = parseInt(document.getElementById('orderBakerSelect').value, 10);
+    const b = appState.bakers.find(item => item.id === bakerId);
+    if (b) {
+      document.getElementById('orderItem').value = b.signature;
+    }
+  }
+
+  function submitBakeOrder(e) {
+    e.preventDefault();
+    const bakerId = parseInt(document.getElementById('orderBakerSelect').value, 10);
+    const b = appState.bakers.find(item => item.id === bakerId) || appState.bakers[0];
+    const qty = document.getElementById('orderQty').value;
+    const suggestion = document.getElementById('custSuggestion').value.trim() || 'Standard recipe';
+
+    appState.orders.unshift({
+      customer: document.getElementById('custName').value.trim(),
+      address: document.getElementById('custAddress').value.trim(),
+      baker: `${b.name} (${b.location})`,
+      item: `${document.getElementById('orderItem').value.trim()} x${qty}`,
+      suggestion: suggestion,
+      promo: document.getElementById('orderPromo').value
+    });
+
+    localStorage.setItem('yash_bakers_state', JSON.stringify(appState));
+    document.getElementById('custName').value = '';
+    document.getElementById('custAddress').value = '';
+    document.getElementById('custSuggestion').value = '';
+    renderAll();
+    showToast('Homemade Order & Suggestion Sent!');
+  }
+
+  function renderAll() {
+    renderBakers();
+
+    const aiSel = document.getElementById('aiBakerSelect');
+    const ordSel = document.getElementById('orderBakerSelect');
+    const currentAi = aiSel.value;
+    const currentOrd = ordSel.value;
+
+    const optionsHtml = appState.bakers.map(b => `<option value="${b.id}">${b.name} — 📍 ${b.location}</option>`).join('');
+    aiSel.innerHTML = optionsHtml;
+    ordSel.innerHTML = optionsHtml;
+
+    if (currentAi) aiSel.value = currentAi;
+    if (currentOrd) ordSel.value = currentOrd;
+    if (!document.getElementById('orderItem').value) syncOrderItem();
+
+    const tbody = document.getElementById('orderTableBody');
+    tbody.innerHTML = appState.orders.map(o => `
+      <tr>
+        <td><strong>${o.customer}</strong><br><span style="font-size:0.8rem; color:var(--muted);">📍 ${o.address}</span></td>
+        <td><strong>${o.baker}</strong><br><span style="font-size:0.84rem;">${o.item}</span></td>
+        <td><em>"${o.suggestion}"</em></td>
+        <td><span class="badge">${o.promo}</span></td>
+      </tr>
+    `).join('');
+
+    document.getElementById('statBakers').textContent = appState.bakers.length;
+    document.getElementById('statOrders').textContent = appState.orders.length;
+  }
+
+  renderAll();
+  syncOrderItem();
+</script>
+</body>
+</html>
